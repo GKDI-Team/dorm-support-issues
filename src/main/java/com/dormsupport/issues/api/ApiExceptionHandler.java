@@ -74,7 +74,7 @@ public class ApiExceptionHandler {
     @ExceptionHandler(InvalidIssueStatusTransitionException.class)
     ResponseEntity<ApiError> invalidStatusTransition(InvalidIssueStatusTransitionException exception) {
         return error(HttpStatus.CONFLICT, "INVALID_STATUS_TRANSITION",
-                "Нельзя пропускать этапы: меняйте статус последовательно — «Новая» → «В работе» → «Закрыта».");
+                "Статус можно менять по схеме: «Новая» → «В работе» → «Закрыта». Закрытую заявку можно вернуть в «В работе».");
     }
 
     private static ResponseEntity<ApiError> error(HttpStatus status, String code, String message) {

@@ -258,26 +258,26 @@ class IssueServiceTest {
     }
 
     @Test
-    void changeStatus_shouldRejectInvalidTransition() {
+    void changeStatus_shouldAllowReopeningClosedIssue() {
         Issue issue = IssueTestFixtures.issue();
         issue.changeStatus(IssueStatus.CLOSED);
 
         when(issueRepository.findById(IssueTestFixtures.CLOSED_ISSUE_ID))
                 .thenReturn(Optional.of(issue));
+        when(historyRepository.findByIssueIdOrderByChangedAtAsc(
+                IssueTestFixtures.CLOSED_ISSUE_ID))
+                .thenReturn(List.of());
 
-        assertThrows(
-                InvalidIssueStatusTransitionException.class,
-                () -> issueService.changeStatus(
-                        IssueTestFixtures.CLOSED_ISSUE_ID,
-                        new ChangeIssueStatusRequest(IssueStatus.IN_PROGRESS),
-                        IssueTestFixtures.adminAuthentication()
-                )
+        IssueDetailsResponse response = issueService.changeStatus(
+                IssueTestFixtures.CLOSED_ISSUE_ID,
+                new ChangeIssueStatusRequest(IssueStatus.IN_PROGRESS),
+                IssueTestFixtures.adminAuthentication()
         );
 
-        verify(issueRepository, never()).save(any());
-        verify(historyRepository, never()).save(any());
-        verify(issueEventPublisher, never())
-                .publishStatusChanged(any(), any());
+        assertEquals(IssueStatus.IN_PROGRESS, response.status());
+        verify(issueRepository).save(issue);
+        verify(historyRepository).save(any());
+        verify(issueEventPublisher).publishStatusChanged(issue, IssueStatus.CLOSED);
     }
 
     private static CreateIssueRequest validCreateRequest() {

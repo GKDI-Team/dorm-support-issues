@@ -137,7 +137,7 @@ class ApiExceptionHandlerTest {
                 handler.invalidStatusTransition(new InvalidIssueStatusTransitionException()),
                 HttpStatus.CONFLICT,
                 "INVALID_STATUS_TRANSITION",
-                "Issue status can only change from NEW to IN_PROGRESS and from IN_PROGRESS to CLOSED"
+                "Статус можно менять по схеме: «Новая» → «В работе» → «Закрыта». Закрытую заявку можно вернуть в «В работе»."
         );
     }
 

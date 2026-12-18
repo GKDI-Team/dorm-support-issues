@@ -33,8 +33,8 @@ class IssueStatusTest {
     }
 
     @Test
-    void shouldRejectTransitionFromClosedToInProgress() {
-        assertFalse(IssueStatus.CLOSED.canTransitionTo(IssueStatus.IN_PROGRESS));
+    void shouldAllowTransitionFromClosedToInProgress() {
+        assertTrue(IssueStatus.CLOSED.canTransitionTo(IssueStatus.IN_PROGRESS));
     }
 
     @Test
